@@ -32,7 +32,6 @@ a melody until you wave your hand over the IR sensor to dismiss it.
   through a speaker driven by hardware PWM (yes, the clock rickrolls you).  
 - **Touchless alarm dismissal** — an IR sensor read through the ADC lets  
   you silence the alarm by waving your hand over the device.  
-- **Custom PCB** — schematic and board layout designed in KiCad.  
   
 ## Tech Stack  
   
