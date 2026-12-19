@@ -1,52 +1,78 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/po7vgV-V)
-# ECE445L-Lab3
+<!-- ============================================================  
+     DEMO VIDEO: paste your link here  
+     e.g. [Watch the demo](https://youtu.be/your-video-id)  
+     ============================================================ -->  
+  
+# Embedded Alarm Clock — TM4C123  
+  
+A full-featured digital + analog alarm clock built from scratch on a  
+Texas Instruments **TM4C123GH6PM** (ARM Cortex-M4) microcontroller, with a  
+custom-designed PCB, a color LCD interface, and a PWM-driven speaker that  
+plays a melody when the alarm goes off.  
+  
+## What It Does  
+  
+The clock boots into a time-set screen, lets you configure an alarm, then  
+runs as a real clock — showing both a digital readout and a rendered  
+analog clock face with moving hour, minute, and second hands. When the  
+alarm time hits, the screen flashes "TURN ME OFF!" and the speaker plays  
+a melody until you wave your hand over the IR sensor to dismiss it.  
+  
+## Key Features  
+  
+- **Interrupt-driven timekeeping** — a 1 Hz timer ISR (`Clock_Tick`)  
+  keeps accurate time independently of the main loop, so the UI stays  
+  responsive.  
+- **Multi-screen UI state machine** — four screens (set clock → set  
+  alarm → running clock → alarm alert) navigated with six buttons  
+  (up/down/left/right/enable/set), with a cursor that highlights the  
+  field being edited.  
+- **Analog clock rendering** — hour/minute/second hands drawn on a  
+  bitmap clock face using a precomputed XY lookup table, with  
+  erase-and-redraw logic so hands don't leave ghost trails.  
+- **12-hour / 24-hour mode toggle** — switch display formats on the fly.  
+- **PWM melody alarm** — the alarm plays "Never Gonna Give You Up"  
+  through a speaker driven by hardware PWM (yes, the clock rickrolls you).  
+- **Touchless alarm dismissal** — an IR sensor read through the ADC lets  
+  you silence the alarm by waving your hand over the device.  
+- **Custom PCB** — schematic and board layout designed in KiCad.  
+  
+## Tech Stack  
+  
+| Layer | Technology |  
+|---|---|  
+| MCU | TI TM4C123GH6PM (ARM Cortex-M4, 80 MHz) |  
+| Language | C (bare-metal, no RTOS) |  
+| Display | ST7735 128×160 16-bit color LCD (SPI) |  
+| Audio | PWM-driven speaker (Timer0A PWM) |  
+| Timing | Timer1A/2A/3A periodic interrupts |  
+| Input | GPIO buttons (Port E), ADC IR sensor (PD0) |  
+| Toolchains | Keil µVision, TI Code Composer Studio |  
+| Hardware | KiCad schematic & PCB design |  
+  
+## Repository Layout
+sw/src/ Application firmware (main loop, timers, speaker, buttons, ADC)
+sw/inc/ Low-level peripheral drivers (ST7735, PLL, timers, ADC)
+hw/ KiCad schematics, PCB files, and custom part libraries
+Resources/ Datasheets and reference documentation
 
-Lab 3 Template.
-
-[Lab 3 README](Lab03.docx)
-
-[Lab 3 README](Lab03Report.docx)
-
-
-## HW
-
-The hw folder should contain your schematic and board files for your PCB or
-circuits. In labs 3-11, you will be creating schematics for your circuit
-in Kicad. 
-
-## SW
-
-The sw folder should contain your application firmware and software written for
-the lab. The sw/inc folder contains firmware drivers written for you by
-Professor Valvano. Feel free to write your own (in fact, in some labs, you may
-be required to write your own).
-
-You can place any other source files in the sw/ folder. TAs will look at the
-files you create and/or modify for software quality and for running your
-project.
-
-## Resources
-
-A couple files are provided in the Resources folder so you don't have to keep
-searching for that one TI document. Some of them are immediately useful, like
-the TM4C datasheet. Others may be useful for your final project, like the
-TM4C_System_Design_Guidelines page.
-
-## Git and Github
-
-We will extensively use Git and Github for managing lab projects. This makes it
-easier for TAs to grade and help debug the project by allowing the students to
-see commit histories, maintain a common project structure, collaborate with
-partners, merge different codebases, and to debug work.
-
-Two common ways of using Git and Github are [Github Desktop](https://desktop.github.com/) and the [command line](https://git-scm.com/downloads). [Tutorials](https://dev.to/mollynem/git-github--workflow-fundamentals-5496) are also abundant on the net for you to peruse. We've provided a cheatsheet for git in the Resources folder.
-
-It is highly recommended to make the most out of Git, even if you've never used
-it before. Version control will save you a lot of suffering, and tools like Git
-or SVN are ubiquitous in the industry.
-
-## Lab Report
-
-Following the lab doc provided at the root of this project, the TAs request you
-submit a lab report in Microsoft Word (or Pages, if you're a Mac user). Please
-name it `EID_lab_LAB_NUMBER_report.pdf`.
+  
+## How It Works (Architecture)  
+  
+- `sw/src/Lab3Main.c` — main loop and screen state machine  
+  (`screenTracker` 0–3), button handling, LCD drawing, alarm trigger logic  
+- `sw/src/Timer.c` — `Clock_Tick` ISR increments sec/min/hr each second  
+- `sw/src/Speaker.c` — note table (PWM period + duration) for the melody  
+- `sw/src/Switch.c` — Port E button init and debounced reads  
+- `sw/src/ADC.c` — periodic ADC sampling of the IR sensor  
+- `sw/src/Bitmap_LUT.c` — clock-face bitmap and hand-position lookup table  
+  
+## Building & Flashing  
+  
+Open `sw/src/Lab3.uvprojx` in Keil µVision (or the CCS project files) and  
+flash to the TM4C123 LaunchPad over JTAG.  
+  
+## Credits  
+  
+Built in collaboration with **Janani Ramamoorthy**, who co-developed the  
+firmware and hardware design.  
