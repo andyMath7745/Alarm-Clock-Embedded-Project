@@ -1,7 +1,6 @@
-<!-- ============================================================  
-     DEMO VIDEO: paste your link here  
-     e.g. [Watch the demo](https://youtu.be/your-video-id)  
-     ============================================================ -->  
+============================================================  
+DEMO VIDEO: https://drive.google.com/file/d/1AI4s4yz0qo7eag3k2nBaynMbU9uuOt4l/view?usp=sharing
+============================================================ 
   
 # Embedded Alarm Clock — TM4C123  
   
