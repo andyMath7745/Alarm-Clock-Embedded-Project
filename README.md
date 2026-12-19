@@ -1,7 +1,7 @@
-============================================================  
-DEMO VIDEO: https://drive.google.com/file/d/1AI4s4yz0qo7eag3k2nBaynMbU9uuOt4l/view?usp=sharing
-============================================================ 
-  
+<!-- ============================================================  
+     DEMO VIDEO  
+     [Watch the demo](https://drive.google.com/file/d/1AI4s4yz0qo7eag3k2nBaynMbU9uuOt4l/view?usp=sharing)  
+     ============================================================ -->
 # Embedded Alarm Clock — TM4C123  
   
 A full-featured digital + analog alarm clock built from scratch on a  
