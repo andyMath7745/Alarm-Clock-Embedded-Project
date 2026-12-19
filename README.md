@@ -10,7 +10,7 @@ plays a melody when the alarm goes off.
 ## What It Does  
   
 The clock boots into a time-set screen, lets you configure an alarm, then  
-runs as a real clock — showing both a digital readout and a rendered  
+runs as a real clock that shows both a digital readout and a rendered  
 analog clock face with moving hour, minute, and second hands. When the  
 alarm time hits, the screen flashes "TURN ME OFF!" and the speaker plays  
 a melody until you wave your hand over the IR sensor to dismiss it.  
